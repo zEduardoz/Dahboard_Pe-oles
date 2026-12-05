@@ -1,0 +1,11 @@
+﻿Peñoles | Reporte ambiental
+
+1. Extrae todo el ZIP a una carpeta local en Windows.
+2. Abre Penoles.pbip en Power BI Desktop actualizado. Conserva juntas ambas carpetas del proyecto.
+3. Pulsa Inicio > Actualizar para cargar por primera vez la copia incluida del Excel.
+4. Recorre las tres pestañas. Usa los filtros de año, planta o unidad de su página.
+5. Para entregar un solo archivo, usa Archivo > Guardar como y elige Power BI (.pbix).
+
+Actualización opcional con otro Excel: en Inicio > Transformar datos > Editar parámetros, cambia RutaExcel por la ruta completa del libro actualizado con las mismas columnas y hojas. Actualiza de nuevo. Con la ruta vacía se usa la copia incluida.
+
+Las cifras corporativas y las mediciones mensuales tienen coberturas distintas. Las medidas porcentuales de operación dividen totales en el contexto seleccionado. En RETC se conserva la fila de indicador operativo y los valores ausentes del archivo original.

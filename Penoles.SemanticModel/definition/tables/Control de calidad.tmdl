@@ -1,0 +1,33 @@
+table 'Control de calidad'
+	lineageTag: f20a5c78-9431-4eaa-bff8-a2bd9b5a209c
+
+	column Revision
+		dataType: string
+		lineageTag: 6192a075-9c2c-4d68-a304-2a70548831d9
+		summarizeBy: none
+		sourceColumn: Revision
+
+	column Cantidad
+		dataType: double
+		lineageTag: d277fe61-965e-4da0-991b-0743e1180105
+		summarizeBy: none
+		sourceColumn: Cantidad
+
+	column Detalle
+		dataType: string
+		lineageTag: 8708b4a6-c7b0-4ee7-a235-804aa1ac98f2
+		summarizeBy: none
+		sourceColumn: Detalle
+
+	partition 'Control de calidad' = m
+		mode: import
+		source =
+				let
+				    Hoja = Libro{[Item="Control_Calidad", Kind="Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars=true]),
+				    Filas = Encabezados,
+				    Campos = Table.SelectColumns(Filas, {"Revision", "Cantidad", "Detalle"}),
+				    Tipos = Table.TransformColumnTypes(Campos, {{"Revision", type text}, {"Cantidad", type number}, {"Detalle", type text}}, "es-MX")
+				in
+				    Tipos
+

@@ -1,0 +1,27 @@
+table Diccionario
+	lineageTag: 094399b7-f6f4-432b-85fc-3758d9f2206b
+
+	column Campo
+		dataType: string
+		lineageTag: a362c23b-33bf-48b0-83e6-2f3dcff37a90
+		summarizeBy: none
+		sourceColumn: Campo
+
+	column Definicion
+		dataType: string
+		lineageTag: e915ba6c-b308-436f-8360-2a71ca95432d
+		summarizeBy: none
+		sourceColumn: Definicion
+
+	partition Diccionario = m
+		mode: import
+		source =
+				let
+				    Hoja = Libro{[Item="Diccionario", Kind="Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars=true]),
+				    Filas = Encabezados,
+				    Campos = Table.SelectColumns(Filas, {"Campo", "Definicion"}),
+				    Tipos = Table.TransformColumnTypes(Campos, {{"Campo", type text}, {"Definicion", type text}}, "es-MX")
+				in
+				    Tipos
+

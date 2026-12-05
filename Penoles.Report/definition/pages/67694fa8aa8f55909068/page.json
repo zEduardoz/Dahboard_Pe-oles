@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "67694fa8aa8f55909068",
+  "displayName": "Vista gerencial",
+  "displayOption": "FitToPage",
+  "height": 790,
+  "width": 1320
+}

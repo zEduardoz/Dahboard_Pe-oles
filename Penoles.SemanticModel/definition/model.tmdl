@@ -1,0 +1,19 @@
+model Model
+	culture: es-MX
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-MX
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Corporativo","Plantas","RETC","Catálogo KPI","Control de calidad","Diccionario","RutaExcel","Libro"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Corporativo
+ref table Plantas
+ref table RETC
+ref table 'Catálogo KPI'
+ref table 'Control de calidad'
+ref table Diccionario
+

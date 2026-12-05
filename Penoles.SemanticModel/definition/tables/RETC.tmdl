@@ -1,0 +1,157 @@
+table RETC
+	lineageTag: 93dc3e97-bbea-4ab4-b31f-b13ee8e42a2f
+
+	measure 'Registros RETC' = COUNTROWS(RETC)
+		formatString: 0
+		lineageTag: b5b5c40f-d1ee-429d-9822-8c2792f46e47
+
+	column ID_Unificado
+		dataType: string
+		lineageTag: ba66f95c-5f02-4f93-b3c2-e47a855dfdf7
+		summarizeBy: none
+		sourceColumn: ID_Unificado
+
+	column Anio_Referencia
+		dataType: int64
+		lineageTag: 7a5e9102-d404-4e5e-b1f0-65886e8bd072
+		summarizeBy: none
+		sourceColumn: Anio_Referencia
+
+	column region
+		dataType: string
+		lineageTag: c01a4b7f-4cc1-4fc6-9b61-f6f70edd039e
+		summarizeBy: none
+		sourceColumn: region
+
+	column unidad_operativa
+		dataType: string
+		lineageTag: 69e63658-3634-40e5-b59b-c3471a919ba4
+		summarizeBy: none
+		sourceColumn: unidad_operativa
+
+	column municipio
+		dataType: string
+		lineageTag: 2b946b61-4648-415b-8f03-6dd0c920cd63
+		summarizeBy: none
+		sourceColumn: municipio
+
+	column estado
+		dataType: string
+		lineageTag: 36f7c6b4-6d5b-4201-be90-c00448e0aa0c
+		summarizeBy: none
+		sourceColumn: estado
+
+	column en_zona_estres_hidrico
+		dataType: boolean
+		lineageTag: 6fac4c28-4114-4401-8464-8f040acc4e74
+		summarizeBy: none
+		sourceColumn: en_zona_estres_hidrico
+
+	column agua_recirculada_pct
+		dataType: double
+		lineageTag: fd85301c-7c50-4860-81e3-628eb4094041
+		summarizeBy: none
+		sourceColumn: agua_recirculada_pct
+
+	column agua_residual_municipal_m3
+		dataType: double
+		lineageTag: dae09772-7ea6-4de4-b749-1e81ff26a7f3
+		summarizeBy: none
+		sourceColumn: agua_residual_municipal_m3
+
+	column agua_no_primer_uso_pct
+		dataType: double
+		lineageTag: fc932430-5c12-4eba-9aa9-d6e46d217554
+		summarizeBy: none
+		sourceColumn: agua_no_primer_uso_pct
+
+	column descarga_agua_proceso_m3
+		dataType: double
+		lineageTag: a01e61be-7527-4a57-84b2-bbd02bdbb30a
+		summarizeBy: none
+		sourceColumn: descarga_agua_proceso_m3
+
+	column energia_renovable_pct
+		dataType: double
+		lineageTag: 68463607-720c-4730-a9fd-f11d16bd0785
+		summarizeBy: none
+		sourceColumn: energia_renovable_pct
+
+	column variacion_gei_vs_2024_pct
+		dataType: double
+		lineageTag: 0dc8b018-0578-4404-8965-188126b2339f
+		summarizeBy: none
+		sourceColumn: variacion_gei_vs_2024_pct
+
+	column variacion_gei_vs_2022_pct
+		dataType: double
+		lineageTag: 9ec6e2cf-f9d3-4dd1-bcf1-fc415e34462f
+		summarizeBy: none
+		sourceColumn: variacion_gei_vs_2022_pct
+
+	column incidentes_ambientales_sig
+		dataType: double
+		lineageTag: b30a3e9c-fe32-4c84-8aeb-18e2de78d8fc
+		summarizeBy: none
+		sourceColumn: incidentes_ambientales_sig
+
+	column protocolo_comunitario_torreon
+		dataType: string
+		lineageTag: f161b779-6cff-4155-ba8c-79f530753fe9
+		summarizeBy: none
+		sourceColumn: protocolo_comunitario_torreon
+
+	column sustancia_retc
+		dataType: string
+		lineageTag: 4fc828cc-15e4-4a27-bc3f-bd308486ac13
+		summarizeBy: none
+		sourceColumn: sustancia_retc
+
+	column cas_numero
+		dataType: string
+		lineageTag: 0263aaa2-5b04-431e-b56a-6c6d94f946bb
+		summarizeBy: none
+		sourceColumn: cas_numero
+
+	column emision_aire_kg
+		dataType: double
+		lineageTag: ed5c65b1-3358-483f-8e93-7aba74d1c146
+		summarizeBy: none
+		sourceColumn: emision_aire_kg
+
+	column emision_agua_kg
+		dataType: double
+		lineageTag: 7ed3d111-9745-44e0-b308-4755123ff65d
+		summarizeBy: none
+		sourceColumn: emision_agua_kg
+
+	column emision_suelo_kg
+		dataType: double
+		lineageTag: 7c27fe6b-2b04-4632-a60a-4ce7e5ec3ff4
+		summarizeBy: none
+		sourceColumn: emision_suelo_kg
+
+	column transferencia_residuos_peligrosos_kg
+		dataType: double
+		lineageTag: 6e85d276-e898-42be-8b0c-9c79e13277ae
+		summarizeBy: none
+		sourceColumn: transferencia_residuos_peligrosos_kg
+
+	column fuente_dato
+		dataType: string
+		lineageTag: 496b8c45-093b-43da-8f96-b48a1e1b8087
+		summarizeBy: none
+		sourceColumn: fuente_dato
+
+	partition RETC = m
+		mode: import
+		source =
+				let
+				    Hoja = Libro{[Item="Dataset_Unificado", Kind="Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars=true]),
+				    Filas = Table.SelectRows(Encabezados, each [Tipo_Registro] = "Indicador_RETC_por_sustancia_unidad"),
+				    Campos = Table.SelectColumns(Filas, {"ID_Unificado", "Anio_Referencia", "region", "unidad_operativa", "municipio", "estado", "en_zona_estres_hidrico", "agua_recirculada_pct", "agua_residual_municipal_m3", "agua_no_primer_uso_pct", "descarga_agua_proceso_m3", "energia_renovable_pct", "variacion_gei_vs_2024_pct", "variacion_gei_vs_2022_pct", "incidentes_ambientales_sig", "protocolo_comunitario_torreon", "sustancia_retc", "cas_numero", "emision_aire_kg", "emision_agua_kg", "emision_suelo_kg", "transferencia_residuos_peligrosos_kg", "fuente_dato"}),
+				    Tipos = Table.TransformColumnTypes(Campos, {{"ID_Unificado", type text}, {"Anio_Referencia", Int64.Type}, {"region", type text}, {"unidad_operativa", type text}, {"municipio", type text}, {"estado", type text}, {"en_zona_estres_hidrico", type logical}, {"agua_recirculada_pct", type number}, {"agua_residual_municipal_m3", type number}, {"agua_no_primer_uso_pct", type number}, {"descarga_agua_proceso_m3", type number}, {"energia_renovable_pct", type number}, {"variacion_gei_vs_2024_pct", type number}, {"variacion_gei_vs_2022_pct", type number}, {"incidentes_ambientales_sig", type number}, {"protocolo_comunitario_torreon", type text}, {"sustancia_retc", type text}, {"cas_numero", type text}, {"emision_aire_kg", type number}, {"emision_agua_kg", type number}, {"emision_suelo_kg", type number}, {"transferencia_residuos_peligrosos_kg", type number}, {"fuente_dato", type text}}, "es-MX")
+				in
+				    Tipos
+

@@ -1,0 +1,75 @@
+table 'Catálogo KPI'
+	lineageTag: 8fc1b6ec-2d07-405f-b8a5-9395b5de5254
+
+	column Codigo_KPI
+		dataType: string
+		lineageTag: 2f421ddf-39a6-46d7-b793-c1a248610150
+		summarizeBy: none
+		sourceColumn: Codigo_KPI
+
+	column Nombre_KPI
+		dataType: string
+		lineageTag: 0da40e63-8823-4e7f-82d0-7738d2b2bd7e
+		summarizeBy: none
+		sourceColumn: Nombre_KPI
+
+	column Categoria_ASG
+		dataType: string
+		lineageTag: eb4dab67-2d82-4a97-b2f5-517f1b78b961
+		summarizeBy: none
+		sourceColumn: Categoria_ASG
+
+	column Unidad
+		dataType: string
+		lineageTag: f1b9aee6-5777-4fa5-a31c-5943b1b55e71
+		summarizeBy: none
+		sourceColumn: Unidad
+
+	column Norma_Referencia
+		dataType: string
+		lineageTag: ca155100-73c5-40f9-a32c-9d1743dc4afd
+		summarizeBy: none
+		sourceColumn: Norma_Referencia
+
+	column Meta_Penoles_2025
+		dataType: string
+		lineageTag: 17c6997a-1ba2-4f16-b8a2-68683ddab121
+		summarizeBy: none
+		sourceColumn: Meta_Penoles_2025
+
+	column Formula_DAX_PowerBI
+		dataType: string
+		lineageTag: 09497177-70dc-4cfe-aac6-8aa1989ccc03
+		summarizeBy: none
+		sourceColumn: Formula_DAX_PowerBI
+
+	column Umbral_Verde
+		dataType: string
+		lineageTag: 642c1ec5-9b82-4b60-b084-908293949601
+		summarizeBy: none
+		sourceColumn: Umbral_Verde
+
+	column Umbral_Amarillo
+		dataType: string
+		lineageTag: eb18514e-a6c8-4ef7-955b-c80aa58217e5
+		summarizeBy: none
+		sourceColumn: Umbral_Amarillo
+
+	column Umbral_Rojo
+		dataType: string
+		lineageTag: 540af2c2-f6e3-4619-b201-82d7042edb22
+		summarizeBy: none
+		sourceColumn: Umbral_Rojo
+
+	partition 'Catálogo KPI' = m
+		mode: import
+		source =
+				let
+				    Hoja = Libro{[Item="Catalogo_KPIs", Kind="Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars=true]),
+				    Filas = Encabezados,
+				    Campos = Table.SelectColumns(Filas, {"Codigo_KPI", "Nombre_KPI", "Categoria_ASG", "Unidad", "Norma_Referencia", "Meta_Penoles_2025", "Formula_DAX_PowerBI", "Umbral_Verde", "Umbral_Amarillo", "Umbral_Rojo"}),
+				    Tipos = Table.TransformColumnTypes(Campos, {{"Codigo_KPI", type text}, {"Nombre_KPI", type text}, {"Categoria_ASG", type text}, {"Unidad", type text}, {"Norma_Referencia", type text}, {"Meta_Penoles_2025", type text}, {"Formula_DAX_PowerBI", type text}, {"Umbral_Verde", type text}, {"Umbral_Amarillo", type text}, {"Umbral_Rojo", type text}}, "es-MX")
+				in
+				    Tipos
+

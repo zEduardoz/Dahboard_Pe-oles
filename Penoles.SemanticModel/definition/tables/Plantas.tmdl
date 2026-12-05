@@ -1,0 +1,250 @@
+table Plantas
+	lineageTag: 35b78a0a-76b1-4d53-892f-263be613053d
+
+	measure Promedio_Pb = AVERAGE(Plantas[Concentracion_Pb_ug_m3])
+		formatString: 0.000
+		lineageTag: 7f7c4053-c1c2-4c91-ae47-89daeedb2988
+
+	measure Promedio_SO2 = AVERAGE(Plantas[Concentracion_SO2_ppm])
+		formatString: 0.000
+		lineageTag: e44f332e-8317-4340-a047-211de1cd2faf
+
+	measure Promedio_PM10 = AVERAGE(Plantas[Particulas_PM10_ug_m3])
+		formatString: 0.000
+		lineageTag: 5342b4da-08be-4923-b97c-6aed3b476be7
+
+	measure Pct_Renovable = DIVIDE(SUM(Plantas[Energia_Renovable_MWh]), SUM(Plantas[Consumo_Electrico_MWh]))
+		formatString: 0.0%
+		lineageTag: 44129d7f-c4c5-415e-9a4f-d7c2061be60e
+
+	measure Intensidad_GEI = DIVIDE(SUM(Plantas[Emisiones_GEI_tCO2e]), SUM(Plantas[Produccion_Ton]))
+		formatString: 0.000
+		lineageTag: 1201c486-7b81-413e-ba9f-b3edac874850
+
+	measure Pct_Recirculacion = DIVIDE(SUM(Plantas[Agua_Recirculada_m3]), SUM(Plantas[Agua_Virgen_m3]) + SUM(Plantas[Agua_Residual_Tratada_m3]) + SUM(Plantas[Agua_Recirculada_m3]))
+		formatString: 0.0%
+		lineageTag: f429b259-a216-47f5-bf5c-1db8bb8b8637
+
+	measure Pct_Agua_Alterna = DIVIDE(SUM(Plantas[Agua_Residual_Tratada_m3]), SUM(Plantas[Agua_Virgen_m3]) + SUM(Plantas[Agua_Residual_Tratada_m3]))
+		formatString: 0.0%
+		lineageTag: 13526282-3141-4389-9608-f5d4f488c881
+
+	measure Pct_Valorizacion = DIVIDE(SUM(Plantas[Residuos_Valorizados_Ton]), SUM(Plantas[Residuos_Generados_Ton]))
+		formatString: 0.0%
+		lineageTag: 5e22e5f9-24f4-42dd-86c5-ce7660feab2b
+
+	measure Total_Incidentes = SUM(Plantas[Incidentes_Reportables])
+		formatString: 0
+		lineageTag: 4c56062f-556a-4260-bb12-70f527c81875
+
+	measure Producción = SUM(Plantas[Produccion_Ton])
+		formatString: #,0
+		lineageTag: e036b12d-b2fe-4677-a0d2-33a5e6065624
+
+	measure GEI = SUM(Plantas[Emisiones_GEI_tCO2e])
+		formatString: #,0
+		lineageTag: 7432e0a0-ba59-4c19-8e2b-a79a8889b3df
+
+	measure Inversión = SUM(Plantas[Inversion_Ambiental_USD])
+		formatString: #,0
+		lineageTag: 5cc5a07c-b190-40b5-9dda-e81588fe9e2e
+
+	column ID_Unificado
+		dataType: string
+		lineageTag: 7d5796c9-5e5e-4f1f-ae05-ca313b7fb60a
+		summarizeBy: none
+		sourceColumn: ID_Unificado
+
+	column ID_Registro
+		dataType: string
+		lineageTag: 8459ccad-e4bb-4a68-bd31-3fa70b31a551
+		summarizeBy: none
+		sourceColumn: ID_Registro
+
+	column Fecha
+		dataType: dateTime
+		lineageTag: b5a25259-96bd-47f0-94e1-25a1bfaea50b
+		summarizeBy: none
+		sourceColumn: Fecha
+
+	column Anio
+		dataType: int64
+		lineageTag: 429eb8f1-a423-4677-837b-49d55ce9492a
+		summarizeBy: none
+		sourceColumn: Anio
+
+	column Mes_Num
+		dataType: int64
+		lineageTag: 0299c190-0f05-4f71-abe9-5beeb58b3e77
+		summarizeBy: none
+		sourceColumn: Mes_Num
+
+	column Mes_Nombre
+		dataType: string
+		lineageTag: 86b55839-3a91-4ca9-bb3e-fb6dfe308aab
+		summarizeBy: none
+		sourceColumn: Mes_Nombre
+
+	column Trimestre
+		dataType: string
+		lineageTag: da8ab2b4-d062-4d87-8044-463f0a037524
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+	column Planta_Unidad
+		dataType: string
+		lineageTag: 23b3c415-2949-48e5-831a-a9bac5200699
+		summarizeBy: none
+		sourceColumn: Planta_Unidad
+
+	column Ubicacion
+		dataType: string
+		lineageTag: ec9e1643-3558-444c-b535-4de367808cd9
+		summarizeBy: none
+		sourceColumn: Ubicacion
+
+	column Produccion_Ton
+		dataType: double
+		lineageTag: a7aac2cc-fd65-41f0-b8c6-d1e9340fff0a
+		summarizeBy: none
+		sourceColumn: Produccion_Ton
+
+	column Concentracion_Pb_ug_m3
+		dataType: double
+		lineageTag: 6cbc9a19-6df0-4fb3-afbd-0a0921c2095b
+		summarizeBy: none
+		sourceColumn: Concentracion_Pb_ug_m3
+
+	column Limite_NOM026_Pb
+		dataType: double
+		lineageTag: 18f34e42-e89a-4d8b-a9c1-9dec634a5ff7
+		summarizeBy: none
+		sourceColumn: Limite_NOM026_Pb
+
+	column Concentracion_SO2_ppm
+		dataType: double
+		lineageTag: 27b728a3-2512-4742-aeb4-a5bbd17a276d
+		summarizeBy: none
+		sourceColumn: Concentracion_SO2_ppm
+
+	column Limite_NOM022_SO2
+		dataType: double
+		lineageTag: b937df49-656e-4b38-8e7e-6f0bfa2aec20
+		summarizeBy: none
+		sourceColumn: Limite_NOM022_SO2
+
+	column Particulas_PM10_ug_m3
+		dataType: double
+		lineageTag: 6ece182b-3963-46f1-b20a-940453b68aa2
+		summarizeBy: none
+		sourceColumn: Particulas_PM10_ug_m3
+
+	column Emisiones_GEI_tCO2e
+		dataType: double
+		lineageTag: 6a4b7404-88e0-40f1-aad6-c6de7cd814dc
+		summarizeBy: none
+		sourceColumn: Emisiones_GEI_tCO2e
+
+	column Intensidad_Carbono_tCO2e_Ton
+		dataType: double
+		lineageTag: 2d81b7c2-4c07-46d8-b83b-061e03c4a188
+		summarizeBy: none
+		sourceColumn: Intensidad_Carbono_tCO2e_Ton
+
+	column Consumo_Electrico_MWh
+		dataType: double
+		lineageTag: e7af9b72-7a47-435b-ad88-5e537ec048c6
+		summarizeBy: none
+		sourceColumn: Consumo_Electrico_MWh
+
+	column Energia_Renovable_MWh
+		dataType: double
+		lineageTag: db74d07d-2580-4858-b6ca-0cd9d6280780
+		summarizeBy: none
+		sourceColumn: Energia_Renovable_MWh
+
+	column Pct_Energia_Renovable
+		dataType: double
+		lineageTag: da888439-2a4a-4ffc-bf17-9e6d8df5ea5a
+		summarizeBy: none
+		sourceColumn: Pct_Energia_Renovable
+
+	column Agua_Virgen_m3
+		dataType: double
+		lineageTag: 8dbd14ea-bbbf-432c-9de8-62faa0f28f53
+		summarizeBy: none
+		sourceColumn: Agua_Virgen_m3
+
+	column Agua_Residual_Tratada_m3
+		dataType: double
+		lineageTag: d7583125-d185-497c-942c-08bfbd47912c
+		summarizeBy: none
+		sourceColumn: Agua_Residual_Tratada_m3
+
+	column Agua_Recirculada_m3
+		dataType: double
+		lineageTag: c1c64517-b122-4480-a424-e856b0bdc7ce
+		summarizeBy: none
+		sourceColumn: Agua_Recirculada_m3
+
+	column Pct_Agua_Recirculada
+		dataType: double
+		lineageTag: 1ac4504e-16f9-4307-9277-fcb5c2fc18d0
+		summarizeBy: none
+		sourceColumn: Pct_Agua_Recirculada
+
+	column Residuos_Generados_Ton
+		dataType: double
+		lineageTag: 75143e74-b14d-4105-ae42-399bed9ecf44
+		summarizeBy: none
+		sourceColumn: Residuos_Generados_Ton
+
+	column Residuos_Valorizados_Ton
+		dataType: double
+		lineageTag: c1c875c7-06b4-4c91-9f8f-fff340c274ca
+		summarizeBy: none
+		sourceColumn: Residuos_Valorizados_Ton
+
+	column Pct_Valorizacion_Residuos
+		dataType: double
+		lineageTag: 0a7c0a66-a984-43e2-a565-7a86ac684dbc
+		summarizeBy: none
+		sourceColumn: Pct_Valorizacion_Residuos
+
+	column Incidentes_Reportables
+		dataType: int64
+		lineageTag: cd4e1194-2d5a-49ea-9afa-0ed35b0f3813
+		summarizeBy: none
+		sourceColumn: Incidentes_Reportables
+
+	column Inversion_Ambiental_USD
+		dataType: double
+		lineageTag: e26e7783-e07c-4355-bf1a-8f43e44726d9
+		summarizeBy: none
+		sourceColumn: Inversion_Ambiental_USD
+
+	column Estatus_Cumplimiento
+		dataType: string
+		lineageTag: fe6b968a-e8c4-42f7-ae49-7fa27ac7ebed
+		summarizeBy: none
+		sourceColumn: Estatus_Cumplimiento
+
+	column Periodo
+		dataType: string
+		lineageTag: 74c781c3-39fd-4427-820f-5f6144806dc6
+		summarizeBy: none
+		sourceColumn: Periodo
+
+	partition Plantas = m
+		mode: import
+		source =
+				let
+				    Hoja = Libro{[Item="Dataset_Unificado", Kind="Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Hoja, [PromoteAllScalars=true]),
+				    Filas = Table.SelectRows(Encabezados, each [Tipo_Registro] = "Mensual_por_planta"),
+				    Campos = Table.SelectColumns(Filas, {"ID_Unificado", "ID_Registro", "Fecha", "Anio", "Mes_Num", "Mes_Nombre", "Trimestre", "Planta_Unidad", "Ubicacion", "Produccion_Ton", "Concentracion_Pb_ug_m3", "Limite_NOM026_Pb", "Concentracion_SO2_ppm", "Limite_NOM022_SO2", "Particulas_PM10_ug_m3", "Emisiones_GEI_tCO2e", "Intensidad_Carbono_tCO2e_Ton", "Consumo_Electrico_MWh", "Energia_Renovable_MWh", "Pct_Energia_Renovable", "Agua_Virgen_m3", "Agua_Residual_Tratada_m3", "Agua_Recirculada_m3", "Pct_Agua_Recirculada", "Residuos_Generados_Ton", "Residuos_Valorizados_Ton", "Pct_Valorizacion_Residuos", "Incidentes_Reportables", "Inversion_Ambiental_USD", "Estatus_Cumplimiento"}),
+				    Tipos = Table.TransformColumnTypes(Campos, {{"ID_Unificado", type text}, {"ID_Registro", type text}, {"Fecha", type datetime}, {"Anio", Int64.Type}, {"Mes_Num", Int64.Type}, {"Mes_Nombre", type text}, {"Trimestre", type text}, {"Planta_Unidad", type text}, {"Ubicacion", type text}, {"Produccion_Ton", type number}, {"Concentracion_Pb_ug_m3", type number}, {"Limite_NOM026_Pb", type number}, {"Concentracion_SO2_ppm", type number}, {"Limite_NOM022_SO2", type number}, {"Particulas_PM10_ug_m3", type number}, {"Emisiones_GEI_tCO2e", type number}, {"Intensidad_Carbono_tCO2e_Ton", type number}, {"Consumo_Electrico_MWh", type number}, {"Energia_Renovable_MWh", type number}, {"Pct_Energia_Renovable", type number}, {"Agua_Virgen_m3", type number}, {"Agua_Residual_Tratada_m3", type number}, {"Agua_Recirculada_m3", type number}, {"Pct_Agua_Recirculada", type number}, {"Residuos_Generados_Ton", type number}, {"Residuos_Valorizados_Ton", type number}, {"Pct_Valorizacion_Residuos", type number}, {"Incidentes_Reportables", Int64.Type}, {"Inversion_Ambiental_USD", type number}, {"Estatus_Cumplimiento", type text}}, "es-MX"),
+				    Periodos = Table.AddColumn(Tipos, "Periodo", each Date.ToText(Date.From([Fecha]), "yyyy-MM"), type text)
+				in
+				    Periodos
+
